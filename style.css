@@ -173,6 +173,28 @@ details p { padding: 0 0 1.6rem; color: var(--suave); max-width: 60ch; }
 .botao:hover { background: var(--terracota); }
 .link { font-weight: 500; text-underline-offset: 6px; }
 
+/* Formulário de mensagem */
+.mensagem { width: min(100%, 640px); margin: clamp(4rem, 8vw, 6rem) auto 0; padding: clamp(1.6rem, 4vw, 2.6rem); border: 1px solid var(--linha); border-radius: 28px; background: rgb(255 255 255 / .45); text-align: left; scroll-margin-top: 6rem; }
+.mensagem-titulo { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; }
+.mensagem-sub { color: var(--suave); font-size: .92rem; margin-top: .5rem; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.8rem; }
+.campo { display: grid; gap: .4rem; font-size: .82rem; font-weight: 500; color: var(--tinta); }
+.campo em { font-style: normal; color: var(--suave); font-weight: 400; }
+.campo-largo { grid-column: 1 / -1; }
+.campo input, .campo textarea { width: 100%; font: 400 1rem/1.5 var(--texto); color: var(--tinta); background: var(--papel); border: 1px solid rgb(31 33 28 / .22); border-radius: 14px; padding: .8rem 1rem; transition: border-color .3s, box-shadow .3s; }
+.campo textarea { resize: vertical; min-height: 8rem; }
+.campo input:focus, .campo textarea:focus { outline: none; border-color: var(--verde-escuro); box-shadow: 0 0 0 4px rgb(167 174 150 / .35); }
+.campo input[aria-invalid="true"], .campo textarea[aria-invalid="true"] { border-color: var(--terracota); }
+.mensagem-aviso { margin-top: .8rem; font-size: .82rem; color: var(--suave); }
+.consentimento { display: flex; gap: .7rem; align-items: start; margin-top: 1rem; font-size: .86rem; cursor: pointer; }
+.consentimento input { width: 1.15rem; height: 1.15rem; margin-top: .2rem; flex: none; accent-color: var(--verde-escuro); }
+.mensagem-enviar { margin-top: 1.6rem; border: 0; cursor: pointer; }
+.mensagem-enviar[disabled] { opacity: .6; cursor: progress; }
+.mensagem-status { margin-top: 1rem; font-size: .92rem; min-height: 1.4em; }
+.mensagem-status.ok { color: var(--verde-escuro); font-weight: 500; }
+.mensagem-status.erro { color: var(--terracota); font-weight: 500; }
+@media (max-width: 560px) { .campos { grid-template-columns: 1fr; } }
+
 /* RODAPÉ */
 .rodape { padding: 3rem clamp(1.25rem, 4vw, 3rem) 8.5rem; border-top: 1px solid var(--linha); display: grid; gap: .5rem; font-size: .86rem; color: #3f4239; text-align: center; }
 .rodape strong { color: var(--tinta); }

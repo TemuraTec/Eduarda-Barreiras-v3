@@ -189,8 +189,26 @@
   <p class="centralizado contato-texto">Chame pelo WhatsApp ou escreva por e-mail para saber sobre horários, valores e a primeira sessão.</p>
   <div class="contato-acoes">
     <a class="botao" data-wa data-ima href="https://wa.me/5581991714614?text=Ol%C3%A1%2C%20Eduarda!%20Vi%20o%20seu%20site%20e%20quero%20saber%20como%20funciona%20o%20atendimento." target="_blank" rel="noopener">Conversar pelo WhatsApp</a>
-    <a class="link" href="mailto:psi.eduardabarreiras@gmail.com">Escrever um e-mail</a>
+    <a class="link" href="#mensagem">Deixar uma mensagem</a>
   </div>
+
+  <!-- Formulário só no modo e-mail (decisão do usuário, 08/12): o botão abre o e-mail de quem escreve,
+       com a mensagem pronta para a Eduarda. Nada passa por serviço externo. -->
+  <form class="mensagem" id="mensagem" data-email="psi.eduardabarreiras@gmail.com" novalidate>
+    <h3 class="mensagem-titulo italico">Deixe uma mensagem</h3>
+    <p class="mensagem-sub">Preencha aqui e envie pelo seu próprio e-mail.</p>
+    <div class="campos">
+      <label class="campo"><span>Seu nome</span><input type="text" name="nome" autocomplete="name" required maxlength="80"></label>
+      <label class="campo"><span>Seu e-mail</span><input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="120"></label>
+      <label class="campo campo-largo"><span>WhatsApp <em>(opcional)</em></span><input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" maxlength="30"></label>
+      <label class="campo campo-largo"><span>Mensagem</span><textarea name="mensagem" rows="5" required maxlength="2000" autocomplete="off" placeholder="Conte o que quiser saber: horários, valores, como funciona a primeira sessão."></textarea></label>
+    </div>
+    <p class="mensagem-aviso">Não precisa contar detalhes do que está vivendo: isso fica para a nossa conversa.</p>
+    <p class="mensagem-aviso">O site não guarda o que você escreve. A mensagem vai do seu e-mail para o meu.</p>
+    <label class="consentimento"><input type="checkbox" name="consentimento" required> <span>Concordo com o uso destes dados, inclusive o que eu escrever sobre a minha saúde, para receber a resposta da Eduarda.</span></label>
+    <button class="botao mensagem-enviar" type="submit">Abrir no meu e-mail</button>
+    <p class="mensagem-status" role="status" aria-live="polite"></p>
+  </form>
 </section>
 
 </main>

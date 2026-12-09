@@ -80,6 +80,37 @@
     trilho.addEventListener("click", (e) => { if (moveu) { e.preventDefault(); moveu = false; } }, true);
   }
 
+  // ---------- Formulário: mensagem para o e-mail da Eduarda ----------
+  const form = document.querySelector("form.mensagem");
+  if (form) {
+    const status = form.querySelector(".mensagem-status");
+    const avisar = (txt, tipo) => { status.textContent = txt; status.className = "mensagem-status " + (tipo || ""); };
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let primeiro = null;
+      form.querySelectorAll("[required]").forEach((c) => {
+        const ok = c.type === "checkbox" ? c.checked : c.checkValidity() && c.value.trim() !== "";
+        if (c.type !== "checkbox") c.setAttribute("aria-invalid", String(!ok));
+        if (!ok && !primeiro) primeiro = c;
+      });
+      if (primeiro) {
+        avisar(primeiro.type === "checkbox" ? "Marque a concordância para continuar." : "Confira os campos destacados.", "erro");
+        primeiro.focus();
+        return;
+      }
+      // Abre o e-mail de quem escreve, já com a mensagem pronta para a Eduarda.
+      const dados = new FormData(form);
+      const corpo = `Nome: ${dados.get("nome")}
+E-mail: ${dados.get("email")}
+WhatsApp: ${dados.get("whatsapp") || "-"}
+
+${dados.get("mensagem")}`;
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent("Mensagem pelo site")}&body=${encodeURIComponent(corpo)}`;
+      avisar("Falta só apertar enviar no seu e-mail. Se nada abriu, escreva para psi.eduardabarreiras@gmail.com ou chame no WhatsApp.", "ok");
+    });
+    form.querySelectorAll("input, textarea").forEach((c) => c.addEventListener("input", () => c.removeAttribute("aria-invalid")));
+  }
+
   // ---------- Pausa de 1 minuto (respiração guiada) ----------
   const dialogo = document.querySelector(".pausa");
   const circulo = document.querySelector(".respira-circulo");
